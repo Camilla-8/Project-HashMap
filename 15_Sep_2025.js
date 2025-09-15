@@ -16,8 +16,15 @@ class HashMap {
     return hashCode;
   }
 
+  _checkIndex(index) {
+    if (index < 0 || index >= this.buckets.length) {
+      throw new Error("Trying to access index out of bounds")
+    }
+  }
+
   set(key, value) {
     const index = this._hash(key);
+    this._checkIndex(index);
     const bucket = this.buckets[index];
 
     for (let pair of bucket) {
@@ -38,6 +45,7 @@ class HashMap {
 
   get(key) {
     const index = this._hash(key);
+    this._checkIndex(index);
     const bucket = this.buckets[index];
     for (let pair of bucket) {
       if (pair[0] === key) return pair[1]
@@ -51,6 +59,7 @@ class HashMap {
 
   remove(key) {
     const index = this._hash(key);
+    this._checkIndex(index);
     const bucket = this.buckets[index];
 
     for (let i = 0; i < bucket.length; i++) {
@@ -73,23 +82,23 @@ class HashMap {
   }
 
   keys() {
-    const AllKeys = [];
+    const allKeys = [];
     for (let bucket of this.buckets) {
       for (let i of bucket) {
-        AllKeys.push(i[0]);
+        allKeys.push(i[0]);
       }
     }
-    return AllKeys;
+    return allKeys;
   }
 
   values() {
-    const AllValues = [];
+    const allValues = [];
     for (let bucket of this.buckets) {
       for (let i of bucket) {
-        AllValues.push(i[1]);
+        allValues.push(i[1]);
       }
     }
-    return AllValues;
+    return allValues;
   }
 
   entries() {
@@ -104,7 +113,7 @@ class HashMap {
 
   _resize() {
     const oldBuckets = this.buckets;
-    this.capacity = this.capacity *= 2;
+    this.capacity *= 2;
     this.buckets = new Array(this.capacity).fill(null).map(() => []);
     this.size = 0;
 
